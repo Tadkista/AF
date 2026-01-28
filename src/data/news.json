@@ -1,0 +1,514 @@
+[
+    {
+        "id": "news-1",
+        "slug": "news-1-podsumowanie-roku-2025",
+        "title": "Podsumowanie Roku 2025",
+        "excerpt": "Krótki opis wydarzenia lub artykułu. Kliknij aby przeczytać więcej i zobaczyć zdjęcia.",
+        "content": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.",
+        "date": "2025-12-28",
+        "authorId": "auth-1",
+        "authorName": "Elena Kowalska",
+        "images": [
+            {
+                "id": "img-1",
+                "url": "/img/gallery/photo1.jpg",
+                "tags": [
+                    "abstract",
+                    "light"
+                ]
+            },
+            {
+                "id": "img-2",
+                "url": "/img/gallery/photo2.jpg",
+                "tags": [
+                    "nature",
+                    "forest"
+                ]
+            }
+        ]
+    },
+    {
+        "id": "news-2",
+        "slug": "news-2-gosc-specjalny-john-doe",
+        "title": "Gość Specjalny: John Doe",
+        "excerpt": "Krótki opis wydarzenia lub artykułu. Kliknij aby przeczytać więcej i zobaczyć zdjęcia.",
+        "content": "Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
+        "date": "2025-12-15",
+        "authorId": "auth-2",
+        "authorName": "Marcus Lens",
+        "images": [
+            {
+                "id": "img-3",
+                "url": "/img/gallery/photo3.jpg",
+                "tags": [
+                    "urban",
+                    "city"
+                ]
+            }
+        ]
+    },
+    {
+        "id": "news-3",
+        "slug": "news-3-laboratorium-koloru",
+        "title": "Laboratorium Koloru",
+        "excerpt": "Warsztaty z teorii barw.",
+        "content": "Szczegółowa analiza teorii barw w fotografii analogowej.",
+        "date": "2025-11-20",
+        "authorId": "auth-3",
+        "authorName": "Sarah Chroma",
+        "images": [
+            {
+                "id": "img-7",
+                "url": "/img/gallery/photo7.jpg",
+                "tags": [
+                    "fire",
+                    "red"
+                ]
+            },
+            {
+                "id": "img-6",
+                "url": "/img/gallery/photo6.jpg",
+                "tags": [
+                    "water",
+                    "blue"
+                ]
+            },
+            {
+                "id": "img-8",
+                "url": "/img/gallery/photo8.jpg",
+                "tags": [
+                    "sky",
+                    "clouds"
+                ]
+            }
+        ]
+    },
+    {
+        "id": "news-4",
+        "slug": "news-4-noc-muzeow",
+        "title": "Noc Muzeów w MDK",
+        "excerpt": "Relacja z nocy muzeów.",
+        "content": "Tłumy odwiedzających i niesamowita atmosfera.",
+        "date": "2025-11-05",
+        "authorId": "auth-4",
+        "authorName": "David Shade",
+        "images": [
+            {
+                "id": "img-10",
+                "url": "/img/gallery/photo10.jpg",
+                "tags": [
+                    "monochrome",
+                    "bw"
+                ]
+            }
+        ]
+    },
+    {
+        "id": "news-5",
+        "slug": "news-5-renowacja-aparatow",
+        "title": "Renowacja Starych Aparatów",
+        "excerpt": "Jak dbać o sprzęt?",
+        "content": "Poradnik dotyczący konserwacji sprzętu fotograficznego.",
+        "date": "2025-10-30",
+        "authorId": "auth-5",
+        "authorName": "Nina Focus",
+        "images": [
+            {
+                "id": "img-5",
+                "url": "/img/gallery/photo5.jpg",
+                "tags": [
+                    "architecture",
+                    "modern"
+                ]
+            },
+            {
+                "id": "img-9",
+                "url": "/img/gallery/photo9.jpg",
+                "tags": [
+                    "texture",
+                    "pattern"
+                ]
+            }
+        ]
+    },
+    {
+        "id": "news-6",
+        "slug": "news-6-fotografia-uliczna",
+        "title": "Fotografia Uliczna - Poradnik",
+        "excerpt": "Jak być niewidzialnym?",
+        "content": "Techniki fotografii ulicznej.",
+        "date": "2025-10-15",
+        "authorId": "auth-1",
+        "authorName": "Elena Kowalska",
+        "images": [
+            {
+                "id": "img-3",
+                "url": "/img/gallery/photo3.jpg",
+                "tags": [
+                    "urban",
+                    "city"
+                ]
+            },
+            {
+                "id": "img-4",
+                "url": "/img/gallery/photo4.jpg",
+                "tags": [
+                    "portrait",
+                    "people"
+                ]
+            }
+        ]
+    },
+    {
+        "id": "news-7",
+        "slug": "news-7-eksperymenty-double-exposure",
+        "title": "Eksperymenty z Double Exposure",
+        "excerpt": "Podwójna ekspozycja w praktyce.",
+        "content": "Kreatywne wykorzystanie podwójnej ekspozycji.",
+        "date": "2025-09-22",
+        "authorId": "auth-2",
+        "authorName": "Marcus Lens",
+        "images": [
+            {
+                "id": "img-1",
+                "url": "/img/gallery/photo1.jpg",
+                "tags": [
+                    "abstract",
+                    "light"
+                ]
+            },
+            {
+                "id": "img-4",
+                "url": "/img/gallery/photo4.jpg",
+                "tags": [
+                    "portrait",
+                    "people"
+                ]
+            }
+        ]
+    },
+    {
+        "id": "news-8",
+        "slug": "news-8-zajecia-dla-poczatkujacych",
+        "title": "Zajęcia dla Początkujących",
+        "excerpt": "Nowy nabór do sekcji.",
+        "content": "Zapraszamy wszystkich chętnych na zajęcia od podstaw.",
+        "date": "2025-09-01",
+        "authorId": "auth-3",
+        "authorName": "Sarah Chroma",
+        "images": [
+            {
+                "id": "img-2",
+                "url": "/img/gallery/photo2.jpg",
+                "tags": [
+                    "nature",
+                    "forest"
+                ]
+            }
+        ]
+    },
+    {
+        "id": "news-9",
+        "slug": "news-9-wernisaz-mlodych",
+        "title": "Wernisaż Młodych Talentów",
+        "excerpt": "Wystawa prac uczniów.",
+        "content": "Prezentacja dorobku artystycznego sekcji młodzieżowej.",
+        "date": "2025-08-15",
+        "authorId": "auth-4",
+        "authorName": "David Shade",
+        "images": [
+            {
+                "id": "img-5",
+                "url": "/img/gallery/photo5.jpg",
+                "tags": [
+                    "architecture",
+                    "modern"
+                ]
+            },
+            {
+                "id": "img-6",
+                "url": "/img/gallery/photo6.jpg",
+                "tags": [
+                    "water",
+                    "blue"
+                ]
+            },
+            {
+                "id": "img-7",
+                "url": "/img/gallery/photo7.jpg",
+                "tags": [
+                    "fire",
+                    "red"
+                ]
+            }
+        ]
+    },
+    {
+        "id": "news-10",
+        "slug": "news-10-cyfrowe-vs-analogowe",
+        "title": "Cyfrowe vs Analogowe",
+        "excerpt": "Debata w MDK.",
+        "content": "Dyskusja o wyższości świąt Bożego Narodzenia nad Wielkanocą... w fotografii.",
+        "date": "2025-08-05",
+        "authorId": "auth-5",
+        "authorName": "Nina Focus",
+        "images": [
+            {
+                "id": "img-9",
+                "url": "/img/gallery/photo9.jpg",
+                "tags": [
+                    "texture",
+                    "pattern"
+                ]
+            }
+        ]
+    },
+    {
+        "id": "news-11",
+        "slug": "news-11-historia-fotografii",
+        "title": "Historia Fotografii cz. IV",
+        "excerpt": "Wykład otwarty.",
+        "content": "Omawiamy okres międzywojenny.",
+        "date": "2025-07-20",
+        "authorId": "auth-1",
+        "authorName": "Elena Kowalska",
+        "images": [
+            {
+                "id": "img-10",
+                "url": "/img/gallery/photo10.jpg",
+                "tags": [
+                    "monochrome",
+                    "bw"
+                ]
+            }
+        ]
+    },
+    {
+        "id": "news-12",
+        "slug": "news-12-recenzja-sprzetu",
+        "title": "Recenzja Nowego Sprzętu",
+        "excerpt": "Testujemy nowości.",
+        "content": "Sprawdzamy co nowego w świecie analogu.",
+        "date": "2025-07-10",
+        "authorId": "auth-2",
+        "authorName": "Marcus Lens",
+        "images": [
+            {
+                "id": "img-5",
+                "url": "/img/gallery/photo5.jpg",
+                "tags": [
+                    "architecture",
+                    "modern"
+                ]
+            }
+        ]
+    },
+    {
+        "id": "news-13",
+        "slug": "news-13-sesja-backstage",
+        "title": "Sesja Portretowa - Backstage",
+        "excerpt": "Zobacz jak pracujemy.",
+        "content": "Kulisy powstawania sesji zdjęciowej.",
+        "date": "2025-06-30",
+        "authorId": "auth-3",
+        "authorName": "Sarah Chroma",
+        "images": [
+            {
+                "id": "img-4",
+                "url": "/img/gallery/photo4.jpg",
+                "tags": [
+                    "portrait",
+                    "people"
+                ]
+            },
+            {
+                "id": "img-8",
+                "url": "/img/gallery/photo8.jpg",
+                "tags": [
+                    "sky",
+                    "clouds"
+                ]
+            }
+        ]
+    },
+    {
+        "id": "news-14",
+        "slug": "news-14-plener-gory",
+        "title": "Plener Fotograficzny - Góry",
+        "excerpt": "Wyjazd w Tatry.",
+        "content": "Tydzień fotografowania krajobrazów.",
+        "date": "2025-06-15",
+        "authorId": "auth-4",
+        "authorName": "David Shade",
+        "images": [
+            {
+                "id": "img-2",
+                "url": "/img/gallery/photo2.jpg",
+                "tags": [
+                    "nature",
+                    "forest"
+                ]
+            },
+            {
+                "id": "img-8",
+                "url": "/img/gallery/photo8.jpg",
+                "tags": [
+                    "sky",
+                    "clouds"
+                ]
+            },
+            {
+                "id": "img-6",
+                "url": "/img/gallery/photo6.jpg",
+                "tags": [
+                    "water",
+                    "blue"
+                ]
+            }
+        ]
+    },
+    {
+        "id": "news-15",
+        "slug": "news-15-dni-otwarte",
+        "title": "Dni Otwarte MDK5",
+        "excerpt": "Zapraszamy do zwiedzania.",
+        "content": "Poznaj nasze pracownie i prowadzących.",
+        "date": "2025-05-20",
+        "authorId": "auth-5",
+        "authorName": "Nina Focus",
+        "images": [
+            {
+                "id": "img-1",
+                "url": "/img/gallery/photo1.jpg",
+                "tags": [
+                    "abstract",
+                    "light"
+                ]
+            }
+        ]
+    },
+    {
+        "id": "news-16",
+        "slug": "news-16-konkurs-2026",
+        "title": "Konkurs Fotograficzny 2026",
+        "excerpt": "Ogłoszenie wyników.",
+        "content": "Gratulujemy zwycięzcom tegorocznej edycji.",
+        "date": "2025-05-01",
+        "authorId": "auth-1",
+        "authorName": "Elena Kowalska",
+        "images": [
+            {
+                "id": "img-3",
+                "url": "/img/gallery/photo3.jpg",
+                "tags": [
+                    "urban",
+                    "city"
+                ]
+            },
+            {
+                "id": "img-7",
+                "url": "/img/gallery/photo7.jpg",
+                "tags": [
+                    "fire",
+                    "red"
+                ]
+            }
+        ]
+    },
+    {
+        "id": "news-17",
+        "slug": "news-17-modernizacja-ciemni",
+        "title": "Modernizacja Ciemni",
+        "excerpt": "Nowe wyposażenie.",
+        "content": "Zakończyliśmy remont naszej ciemni fotograficznej.",
+        "date": "2025-04-15",
+        "authorId": "auth-2",
+        "authorName": "Marcus Lens",
+        "images": [
+            {
+                "id": "img-10",
+                "url": "/img/gallery/photo10.jpg",
+                "tags": [
+                    "monochrome",
+                    "bw"
+                ]
+            }
+        ]
+    },
+    {
+        "id": "news-18",
+        "slug": "news-18-spotkanie-autorskie",
+        "title": "Spotkanie Autorskie",
+        "excerpt": "Rozmowa z mistrzem.",
+        "content": "Inspirujące spotkanie z wybitnym fotografem.",
+        "date": "2025-03-30",
+        "authorId": "auth-3",
+        "authorName": "Sarah Chroma",
+        "images": [
+            {
+                "id": "img-4",
+                "url": "/img/gallery/photo4.jpg",
+                "tags": [
+                    "portrait",
+                    "people"
+                ]
+            }
+        ]
+    },
+    {
+        "id": "news-19",
+        "slug": "news-19-wystawa-cienie",
+        "title": "Nowa Wystawa: Cienie Miasta",
+        "excerpt": "Zapraszamy na wernisaż.",
+        "content": "Fotografie architektury miejskiej w nietypowym świetle.",
+        "date": "2025-03-10",
+        "authorId": "auth-4",
+        "authorName": "David Shade",
+        "images": [
+            {
+                "id": "img-3",
+                "url": "/img/gallery/photo3.jpg",
+                "tags": [
+                    "urban",
+                    "city"
+                ]
+            },
+            {
+                "id": "img-9",
+                "url": "/img/gallery/photo9.jpg",
+                "tags": [
+                    "texture",
+                    "pattern"
+                ]
+            }
+        ]
+    },
+    {
+        "id": "news-20",
+        "slug": "news-20-warsztaty-analogowe",
+        "title": "Warsztaty Fotografii Analogowej",
+        "excerpt": "Podstawy pracy z filmem.",
+        "content": "Naucz się wywoływać zdjęcia w ciemni.",
+        "date": "2025-02-28",
+        "authorId": "auth-5",
+        "authorName": "Nina Focus",
+        "images": [
+            {
+                "id": "img-2",
+                "url": "/img/gallery/photo2.jpg",
+                "tags": [
+                    "nature",
+                    "forest"
+                ]
+            },
+            {
+                "id": "img-10",
+                "url": "/img/gallery/photo10.jpg",
+                "tags": [
+                    "monochrome",
+                    "bw"
+                ]
+            }
+        ]
+    }
+]

@@ -22,7 +22,7 @@ const Manifesto = () => {
                     </p>
 
                     <p className="pt-8 text-xs uppercase tracking-widest opacity-50">
-            // FOTOGRAFIA ANALOGOWA MDK5 // EST. 2024
+            // FOTOGRAFIA ANALOGOWA MDK5 // EST. {new Date().getFullYear()}
                     </p>
                 </div>
             </div>

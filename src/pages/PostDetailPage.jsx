@@ -1,0 +1,171 @@
+import React, { useState, useEffect } from 'react';
+import { useParams, Link, useNavigate } from 'react-router-dom';
+import { galleryPosts } from '../data/galleryData';
+import { CaretLeft, CaretRight, X } from '@phosphor-icons/react';
+import Footer from '../components/Footer';
+
+const PostDetailPage = () => {
+    const { slug } = useParams();
+    const navigate = useNavigate();
+    const post = galleryPosts.find(p => p.slug === slug);
+    const [selectedImageIndex, setSelectedImageIndex] = useState(null);
+
+    useEffect(() => {
+        if (!post) {
+            // Optionally redirect or handle not found
+        }
+    }, [post]);
+
+    if (!post) {
+        return (
+            <div className="min-h-screen pt-32 text-center text-white bg-void-black">
+                <h2 className="text-2xl mb-4">Post nie znaleziony</h2>
+                <Link to="/galeria" className="text-blue-400 hover:text-blue-300">Wróć do galerii</Link>
+            </div>
+        );
+    }
+
+    const openLightbox = (index) => setSelectedImageIndex(index);
+    const closeLightbox = () => setSelectedImageIndex(null);
+
+    const nextImage = (e) => {
+        e.stopPropagation();
+        setSelectedImageIndex((prev) => (prev + 1) % post.images.length);
+    };
+
+    const prevImage = (e) => {
+        e.stopPropagation();
+        setSelectedImageIndex((prev) => (prev - 1 + post.images.length) % post.images.length);
+    };
+
+    useEffect(() => {
+        const handleKeyDown = (e) => {
+            if (selectedImageIndex === null) return;
+            if (e.key === 'Escape') closeLightbox();
+            if (e.key === 'ArrowRight') nextImage(e);
+            if (e.key === 'ArrowLeft') prevImage(e);
+        };
+        window.addEventListener('keydown', handleKeyDown);
+        return () => window.removeEventListener('keydown', handleKeyDown);
+    }, [selectedImageIndex]);
+
+    const currentImage = selectedImageIndex !== null ? post.images[selectedImageIndex] : null;
+
+    return (
+        <>
+            <div className="min-h-screen bg-void-black text-silver-halide pt-12 md:pt-24 px-6 md:pl-24">
+                <div className="max-w-7xl mx-auto">
+                    {/* Header */}
+                    <Link to="/galeria" className="inline-flex items-center text-gray-400 hover:text-white mb-8 transition-colors group">
+                        <CaretLeft size={20} className="mr-2 transform group-hover:-translate-x-1 transition-transform" />
+                        Powrót do galerii
+                    </Link>
+
+                    <header className="mb-12 border-b border-white/10 pb-8">
+                        <div className="flex items-center gap-3 mb-3">
+                            <span className="px-3 py-1 text-xs font-bold tracking-wider text-blue-400 uppercase bg-blue-500/10 rounded-full">
+                                {post.author}
+                            </span>
+                            <span className="text-gray-500 text-sm">{post.date}</span>
+                        </div>
+                        <h1 className="text-3xl md:text-5xl font-bold text-white mb-4 leading-tight">{post.title}</h1>
+                        <p className="text-gray-300 text-lg max-w-3xl leading-relaxed">{post.description}</p>
+                    </header>
+
+                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                        {post.images.map((img, index) => (
+                            <div
+                                key={index}
+                                onClick={() => openLightbox(index)}
+                                className="relative aspect-square cursor-pointer overflow-hidden rounded-xl bg-gray-900 group shadow-lg hover:shadow-xl transition-all"
+                            >
+                                <img
+                                    src={img.url}
+                                    alt={img.title}
+                                    className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                                />
+                                <div className="absolute inset-0 bg-black/0 group-hover:bg-black/30 transition-colors duration-300 flex items-center justify-center opacity-0 group-hover:opacity-100">
+                                    <span className="text-white font-medium bg-black/50 px-4 py-2 rounded-lg backdrop-blur-sm transform translate-y-4 group-hover:translate-y-0 transition-all duration-300">
+                                        Powiększ
+                                    </span>
+                                </div>
+                            </div>
+                        ))}
+                    </div>
+                </div>
+                <Footer isDark={true} className="mt-20 max-w-7xl mx-auto" />
+            </div>
+
+            {/* Lightbox Overlay */}
+            {selectedImageIndex !== null && currentImage && (
+                <div
+                    className="fixed inset-0 z-[100] bg-black/95 backdrop-blur-xl flex items-center justify-center"
+                    onClick={closeLightbox}
+                >
+                    {/* Close Button */}
+                    <button
+                        onClick={closeLightbox}
+                        className="absolute top-6 right-6 text-gray-400 hover:text-white p-2 hover:bg-white/10 rounded-full transition-all focus:outline-none"
+                    >
+                        <X size={32} />
+                    </button>
+
+                    {/* Navigation Buttons */}
+                    <button
+                        onClick={prevImage}
+                        className="absolute left-4 md:left-8 top-1/2 -translate-y-1/2 text-white/50 hover:text-white hover:bg-white/10 p-4 rounded-full transition-all focus:outline-none hidden sm:block"
+                    >
+                        <CaretLeft size={48} />
+                    </button>
+
+                    <button
+                        onClick={nextImage}
+                        className="absolute right-4 md:right-8 top-1/2 -translate-y-1/2 text-white/50 hover:text-white hover:bg-white/10 p-4 rounded-full transition-all focus:outline-none hidden sm:block"
+                    >
+                        <CaretRight size={48} />
+                    </button>
+
+                    {/* Main Content */}
+                    <div
+                        className="relative max-w-7xl w-full h-full p-4 md:p-12 flex flex-col items-center justify-center pointer-events-none"
+                    >
+                        <div
+                            className="relative w-auto h-auto max-w-full max-h-[85vh] pointer-events-auto"
+                            onClick={(e) => e.stopPropagation()}
+                        >
+                            <img
+                                src={currentImage.url}
+                                alt={currentImage.title}
+                                className="max-w-full max-h-[85vh] object-contain shadow-2xl rounded-sm select-none"
+                            />
+                        </div>
+                    </div>
+
+                    {/* Info Box - Fixed to Screen Corner */}
+                    <div
+                        className="fixed top-0 left-0 m-6 max-w-xs z-[110]"
+                        onClick={(e) => e.stopPropagation()}
+                    >
+                        <div className="bg-black/70 backdrop-blur-md p-4 rounded-lg border border-white/10 shadow-lg text-left transition-opacity duration-300 hover:bg-black/80">
+                            <h3 className="text-white font-bold text-lg leading-tight mb-1">{currentImage.title}</h3>
+                            <p className="text-blue-300 text-sm mb-3">by {currentImage.author}</p>
+                            <div className="flex flex-wrap gap-2">
+                                {currentImage.tags.map((tag, idx) => (
+                                    <span
+                                        key={idx}
+                                        className="text-[10px] tracking-wide text-gray-300 bg-white/10 px-2 py-0.5 rounded uppercase cursor-pointer hover:bg-safety-orange hover:text-void-black transition-colors duration-200"
+                                    >
+                                        {tag}
+                                    </span>
+                                ))}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            )
+            }
+        </>
+    );
+};
+
+export default PostDetailPage;

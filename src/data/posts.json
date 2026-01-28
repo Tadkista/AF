@@ -1,0 +1,822 @@
+[
+    {
+        "id": "post-1",
+        "slug": "artistic-vision-1",
+        "title": "Wizja Artystyczna #1",
+        "description": "Eksploracja formy i koloru w wykonaniu artysty Elena Vision.",
+        "authorId": "auth-1",
+        "date": "2025-01-01",
+        "coverImage": "/img/gallery/photo1.jpg",
+        "images": [
+            {
+                "stockId": "img-1",
+                "url": "/img/gallery/photo1.jpg",
+                "title": "Composition 1",
+                "tags": [
+                    "abstract",
+                    "light",
+                    "art"
+                ]
+            },
+            {
+                "stockId": "img-2",
+                "url": "/img/gallery/photo2.jpg",
+                "title": "Composition 2",
+                "tags": [
+                    "nature",
+                    "forest",
+                    "art"
+                ]
+            },
+            {
+                "stockId": "img-3",
+                "url": "/img/gallery/photo3.jpg",
+                "title": "Composition 3",
+                "tags": [
+                    "urban",
+                    "city",
+                    "art"
+                ]
+            }
+        ]
+    },
+    {
+        "id": "post-2",
+        "slug": "artistic-vision-2",
+        "title": "Wizja Artystyczna #2",
+        "description": "Eksploracja formy i koloru w wykonaniu artysty Marcus Lens.",
+        "authorId": "auth-2",
+        "date": "2025-01-02",
+        "coverImage": "/img/gallery/photo2.jpg",
+        "images": [
+            {
+                "stockId": "img-2",
+                "url": "/img/gallery/photo2.jpg",
+                "title": "Composition 1",
+                "tags": [
+                    "nature",
+                    "forest",
+                    "art"
+                ]
+            },
+            {
+                "stockId": "img-4",
+                "url": "/img/gallery/photo4.jpg",
+                "title": "Composition 2",
+                "tags": [
+                    "portrait",
+                    "people",
+                    "art"
+                ]
+            },
+            {
+                "stockId": "img-6",
+                "url": "/img/gallery/photo6.jpg",
+                "title": "Composition 3",
+                "tags": [
+                    "water",
+                    "blue",
+                    "art"
+                ]
+            }
+        ]
+    },
+    {
+        "id": "post-3",
+        "slug": "artistic-vision-3",
+        "title": "Wizja Artystyczna #3",
+        "description": "Unikalne spojrzenie na świat.",
+        "authorId": "auth-3",
+        "date": "2025-01-03",
+        "coverImage": "/img/gallery/photo3.jpg",
+        "images": [
+            {
+                "stockId": "img-3",
+                "url": "/img/gallery/photo3.jpg",
+                "title": "City Lights",
+                "tags": [
+                    "urban",
+                    "city",
+                    "art"
+                ]
+            },
+            {
+                "stockId": "img-5",
+                "url": "/img/gallery/photo5.jpg",
+                "title": "Modern Angles",
+                "tags": [
+                    "architecture",
+                    "modern",
+                    "art"
+                ]
+            },
+            {
+                "stockId": "img-7",
+                "url": "/img/gallery/photo7.jpg",
+                "title": "Red Passion",
+                "tags": [
+                    "fire",
+                    "red",
+                    "art"
+                ]
+            }
+        ]
+    },
+    {
+        "id": "post-4",
+        "slug": "artistic-vision-4",
+        "title": "Wizja Artystyczna #4",
+        "description": "Cienie i światła.",
+        "authorId": "auth-4",
+        "date": "2025-01-04",
+        "coverImage": "/img/gallery/photo4.jpg",
+        "images": [
+            {
+                "stockId": "img-4",
+                "url": "/img/gallery/photo4.jpg",
+                "title": "Soulful Eyes",
+                "tags": [
+                    "portrait",
+                    "people",
+                    "art"
+                ]
+            },
+            {
+                "stockId": "img-8",
+                "url": "/img/gallery/photo8.jpg",
+                "title": "Sky High",
+                "tags": [
+                    "sky",
+                    "clouds",
+                    "art"
+                ]
+            },
+            {
+                "stockId": "img-1",
+                "url": "/img/gallery/photo1.jpg",
+                "title": "Light Return",
+                "tags": [
+                    "abstract",
+                    "light",
+                    "art"
+                ]
+            }
+        ]
+    },
+    {
+        "id": "post-5",
+        "slug": "artistic-vision-5",
+        "title": "Wizja Artystyczna #5",
+        "description": "Natura w obiektywie.",
+        "authorId": "auth-5",
+        "date": "2025-01-05",
+        "coverImage": "/img/gallery/photo5.jpg",
+        "images": [
+            {
+                "stockId": "img-5",
+                "url": "/img/gallery/photo5.jpg",
+                "title": "Structure",
+                "tags": [
+                    "architecture",
+                    "modern",
+                    "art"
+                ]
+            },
+            {
+                "stockId": "img-9",
+                "url": "/img/gallery/photo9.jpg",
+                "title": "Pattern Z",
+                "tags": [
+                    "texture",
+                    "pattern",
+                    "art"
+                ]
+            },
+            {
+                "stockId": "img-2",
+                "url": "/img/gallery/photo2.jpg",
+                "title": "Deep Woods",
+                "tags": [
+                    "nature",
+                    "forest",
+                    "art"
+                ]
+            }
+        ]
+    },
+    {
+        "id": "post-6",
+        "slug": "artistic-vision-6",
+        "title": "Wizja Artystyczna #6",
+        "description": "Abstrakcyjne myśli.",
+        "authorId": "auth-1",
+        "date": "2025-01-06",
+        "coverImage": "/img/gallery/photo6.jpg",
+        "images": [
+            {
+                "stockId": "img-6",
+                "url": "/img/gallery/photo6.jpg",
+                "title": "Blue Mood",
+                "tags": [
+                    "water",
+                    "blue",
+                    "art"
+                ]
+            },
+            {
+                "stockId": "img-10",
+                "url": "/img/gallery/photo10.jpg",
+                "title": "Mono Life",
+                "tags": [
+                    "monochrome",
+                    "bw",
+                    "art"
+                ]
+            },
+            {
+                "stockId": "img-3",
+                "url": "/img/gallery/photo3.jpg",
+                "title": "City Rain",
+                "tags": [
+                    "urban",
+                    "city",
+                    "art"
+                ]
+            }
+        ]
+    },
+    {
+        "id": "post-7",
+        "slug": "artistic-vision-7",
+        "title": "Wizja Artystyczna #7",
+        "description": "Czerwień i czerń.",
+        "authorId": "auth-2",
+        "date": "2025-01-07",
+        "coverImage": "/img/gallery/photo7.jpg",
+        "images": [
+            {
+                "stockId": "img-7",
+                "url": "/img/gallery/photo7.jpg",
+                "title": "Fire Starter",
+                "tags": [
+                    "fire",
+                    "red",
+                    "art"
+                ]
+            },
+            {
+                "stockId": "img-1",
+                "url": "/img/gallery/photo1.jpg",
+                "title": "Flash",
+                "tags": [
+                    "abstract",
+                    "light",
+                    "art"
+                ]
+            },
+            {
+                "stockId": "img-5",
+                "url": "/img/gallery/photo5.jpg",
+                "title": "Building Blocks",
+                "tags": [
+                    "architecture",
+                    "modern",
+                    "art"
+                ]
+            }
+        ]
+    },
+    {
+        "id": "post-8",
+        "slug": "artistic-vision-8",
+        "title": "Wizja Artystyczna #8",
+        "description": "Niebo jest limitem.",
+        "authorId": "auth-3",
+        "date": "2025-01-08",
+        "coverImage": "/img/gallery/photo8.jpg",
+        "images": [
+            {
+                "stockId": "img-8",
+                "url": "/img/gallery/photo8.jpg",
+                "title": "Cloud 9",
+                "tags": [
+                    "sky",
+                    "clouds",
+                    "art"
+                ]
+            },
+            {
+                "stockId": "img-2",
+                "url": "/img/gallery/photo2.jpg",
+                "title": "Green Earth",
+                "tags": [
+                    "nature",
+                    "forest",
+                    "art"
+                ]
+            },
+            {
+                "stockId": "img-6",
+                "url": "/img/gallery/photo6.jpg",
+                "title": "Ocean View",
+                "tags": [
+                    "water",
+                    "blue",
+                    "art"
+                ]
+            }
+        ]
+    },
+    {
+        "id": "post-9",
+        "slug": "artistic-vision-9",
+        "title": "Wizja Artystyczna #9",
+        "description": "Tekstury rzeczywistości.",
+        "authorId": "auth-4",
+        "date": "2025-01-09",
+        "coverImage": "/img/gallery/photo9.jpg",
+        "images": [
+            {
+                "stockId": "img-9",
+                "url": "/img/gallery/photo9.jpg",
+                "title": "Rough",
+                "tags": [
+                    "texture",
+                    "pattern",
+                    "art"
+                ]
+            },
+            {
+                "stockId": "img-3",
+                "url": "/img/gallery/photo3.jpg",
+                "title": "Urban Texture",
+                "tags": [
+                    "urban",
+                    "city",
+                    "art"
+                ]
+            },
+            {
+                "stockId": "img-7",
+                "url": "/img/gallery/photo7.jpg",
+                "title": "Hot Spot",
+                "tags": [
+                    "fire",
+                    "red",
+                    "art"
+                ]
+            }
+        ]
+    },
+    {
+        "id": "post-10",
+        "slug": "artistic-vision-10",
+        "title": "Wizja Artystyczna #10",
+        "description": "Czarno na białym.",
+        "authorId": "auth-5",
+        "date": "2025-01-10",
+        "coverImage": "/img/gallery/photo10.jpg",
+        "images": [
+            {
+                "stockId": "img-10",
+                "url": "/img/gallery/photo10.jpg",
+                "title": "Noir",
+                "tags": [
+                    "monochrome",
+                    "bw",
+                    "art"
+                ]
+            },
+            {
+                "stockId": "img-4",
+                "url": "/img/gallery/photo4.jpg",
+                "title": "Portrait BW",
+                "tags": [
+                    "portrait",
+                    "people",
+                    "art"
+                ]
+            },
+            {
+                "stockId": "img-8",
+                "url": "/img/gallery/photo8.jpg",
+                "title": "Storm",
+                "tags": [
+                    "sky",
+                    "clouds",
+                    "art"
+                ]
+            }
+        ]
+    },
+    {
+        "id": "post-11",
+        "slug": "artistic-vision-11",
+        "title": "Wizja Artystyczna #11",
+        "description": "Nowe horyzonty.",
+        "authorId": "auth-1",
+        "date": "2025-01-11",
+        "coverImage": "/img/gallery/photo1.jpg",
+        "images": [
+            {
+                "stockId": "img-1",
+                "url": "/img/gallery/photo1.jpg",
+                "title": "Horizon",
+                "tags": [
+                    "abstract",
+                    "light",
+                    "art"
+                ]
+            },
+            {
+                "stockId": "img-6",
+                "url": "/img/gallery/photo6.jpg",
+                "title": "Sea",
+                "tags": [
+                    "water",
+                    "blue",
+                    "art"
+                ]
+            },
+            {
+                "stockId": "img-9",
+                "url": "/img/gallery/photo9.jpg",
+                "title": "Sand",
+                "tags": [
+                    "texture",
+                    "pattern",
+                    "art"
+                ]
+            }
+        ]
+    },
+    {
+        "id": "post-12",
+        "slug": "artistic-vision-12",
+        "title": "Wizja Artystyczna #12",
+        "description": "Leśna opowieść.",
+        "authorId": "auth-2",
+        "date": "2025-01-12",
+        "coverImage": "/img/gallery/photo2.jpg",
+        "images": [
+            {
+                "stockId": "img-2",
+                "url": "/img/gallery/photo2.jpg",
+                "title": "Fern",
+                "tags": [
+                    "nature",
+                    "forest",
+                    "art"
+                ]
+            },
+            {
+                "stockId": "img-5",
+                "url": "/img/gallery/photo5.jpg",
+                "title": "Cabin",
+                "tags": [
+                    "architecture",
+                    "modern",
+                    "art"
+                ]
+            },
+            {
+                "stockId": "img-8",
+                "url": "/img/gallery/photo8.jpg",
+                "title": "Sky Gap",
+                "tags": [
+                    "sky",
+                    "clouds",
+                    "art"
+                ]
+            }
+        ]
+    },
+    {
+        "id": "post-13",
+        "slug": "artistic-vision-13",
+        "title": "Wizja Artystyczna #13",
+        "description": "Miejska dżungla.",
+        "authorId": "auth-3",
+        "date": "2025-01-13",
+        "coverImage": "/img/gallery/photo3.jpg",
+        "images": [
+            {
+                "stockId": "img-3",
+                "url": "/img/gallery/photo3.jpg",
+                "title": "Traffic",
+                "tags": [
+                    "urban",
+                    "city",
+                    "art"
+                ]
+            },
+            {
+                "stockId": "img-10",
+                "url": "/img/gallery/photo10.jpg",
+                "title": "Shadows",
+                "tags": [
+                    "monochrome",
+                    "bw",
+                    "art"
+                ]
+            },
+            {
+                "stockId": "img-4",
+                "url": "/img/gallery/photo4.jpg",
+                "title": "Crowd",
+                "tags": [
+                    "portrait",
+                    "people",
+                    "art"
+                ]
+            }
+        ]
+    },
+    {
+        "id": "post-14",
+        "slug": "artistic-vision-14",
+        "title": "Wizja Artystyczna #14",
+        "description": "Portret duszy.",
+        "authorId": "auth-4",
+        "date": "2025-01-14",
+        "coverImage": "/img/gallery/photo4.jpg",
+        "images": [
+            {
+                "stockId": "img-4",
+                "url": "/img/gallery/photo4.jpg",
+                "title": "Smile",
+                "tags": [
+                    "portrait",
+                    "people",
+                    "art"
+                ]
+            },
+            {
+                "stockId": "img-7",
+                "url": "/img/gallery/photo7.jpg",
+                "title": "Passion",
+                "tags": [
+                    "fire",
+                    "red",
+                    "art"
+                ]
+            },
+            {
+                "stockId": "img-2",
+                "url": "/img/gallery/photo2.jpg",
+                "title": "Calm",
+                "tags": [
+                    "nature",
+                    "forest",
+                    "art"
+                ]
+            }
+        ]
+    },
+    {
+        "id": "post-15",
+        "slug": "artistic-vision-15",
+        "title": "Wizja Artystyczna #15",
+        "description": "Geometria miasta.",
+        "authorId": "auth-5",
+        "date": "2025-01-15",
+        "coverImage": "/img/gallery/photo5.jpg",
+        "images": [
+            {
+                "stockId": "img-5",
+                "url": "/img/gallery/photo5.jpg",
+                "title": "Glass",
+                "tags": [
+                    "architecture",
+                    "modern",
+                    "art"
+                ]
+            },
+            {
+                "stockId": "img-1",
+                "url": "/img/gallery/photo1.jpg",
+                "title": "Reflection",
+                "tags": [
+                    "abstract",
+                    "light",
+                    "art"
+                ]
+            },
+            {
+                "stockId": "img-9",
+                "url": "/img/gallery/photo9.jpg",
+                "title": "Steel",
+                "tags": [
+                    "texture",
+                    "pattern",
+                    "art"
+                ]
+            }
+        ]
+    },
+    {
+        "id": "post-16",
+        "slug": "artistic-vision-16",
+        "title": "Wizja Artystyczna #16",
+        "description": "Błękitna laguna.",
+        "authorId": "auth-1",
+        "date": "2025-01-16",
+        "coverImage": "/img/gallery/photo6.jpg",
+        "images": [
+            {
+                "stockId": "img-6",
+                "url": "/img/gallery/photo6.jpg",
+                "title": "Waves",
+                "tags": [
+                    "water",
+                    "blue",
+                    "art"
+                ]
+            },
+            {
+                "stockId": "img-8",
+                "url": "/img/gallery/photo8.jpg",
+                "title": "Air",
+                "tags": [
+                    "sky",
+                    "clouds",
+                    "art"
+                ]
+            },
+            {
+                "stockId": "img-3",
+                "url": "/img/gallery/photo3.jpg",
+                "title": "Port",
+                "tags": [
+                    "urban",
+                    "city",
+                    "art"
+                ]
+            }
+        ]
+    },
+    {
+        "id": "post-17",
+        "slug": "artistic-vision-17",
+        "title": "Wizja Artystyczna #17",
+        "description": "Ogień walki.",
+        "authorId": "auth-2",
+        "date": "2025-01-17",
+        "coverImage": "/img/gallery/photo7.jpg",
+        "images": [
+            {
+                "stockId": "img-7",
+                "url": "/img/gallery/photo7.jpg",
+                "title": "Flare",
+                "tags": [
+                    "fire",
+                    "red",
+                    "art"
+                ]
+            },
+            {
+                "stockId": "img-10",
+                "url": "/img/gallery/photo10.jpg",
+                "title": "Ash",
+                "tags": [
+                    "monochrome",
+                    "bw",
+                    "art"
+                ]
+            },
+            {
+                "stockId": "img-4",
+                "url": "/img/gallery/photo4.jpg",
+                "title": "Intent",
+                "tags": [
+                    "portrait",
+                    "people",
+                    "art"
+                ]
+            }
+        ]
+    },
+    {
+        "id": "post-18",
+        "slug": "artistic-vision-18",
+        "title": "Wizja Artystyczna #18",
+        "description": "W obłokach.",
+        "authorId": "auth-3",
+        "date": "2025-01-18",
+        "coverImage": "/img/gallery/photo8.jpg",
+        "images": [
+            {
+                "stockId": "img-8",
+                "url": "/img/gallery/photo8.jpg",
+                "title": "Fly",
+                "tags": [
+                    "sky",
+                    "clouds",
+                    "art"
+                ]
+            },
+            {
+                "stockId": "img-5",
+                "url": "/img/gallery/photo5.jpg",
+                "title": "Tower",
+                "tags": [
+                    "architecture",
+                    "modern",
+                    "art"
+                ]
+            },
+            {
+                "stockId": "img-1",
+                "url": "/img/gallery/photo1.jpg",
+                "title": "Sun",
+                "tags": [
+                    "abstract",
+                    "light",
+                    "art"
+                ]
+            }
+        ]
+    },
+    {
+        "id": "post-19",
+        "slug": "artistic-vision-19",
+        "title": "Wizja Artystyczna #19",
+        "description": "Szorstka prawda.",
+        "authorId": "auth-4",
+        "date": "2025-01-19",
+        "coverImage": "/img/gallery/photo9.jpg",
+        "images": [
+            {
+                "stockId": "img-9",
+                "url": "/img/gallery/photo9.jpg",
+                "title": "Wall",
+                "tags": [
+                    "texture",
+                    "pattern",
+                    "art"
+                ]
+            },
+            {
+                "stockId": "img-2",
+                "url": "/img/gallery/photo2.jpg",
+                "title": "Bark",
+                "tags": [
+                    "nature",
+                    "forest",
+                    "art"
+                ]
+            },
+            {
+                "stockId": "img-6",
+                "url": "/img/gallery/photo6.jpg",
+                "title": "Ripples",
+                "tags": [
+                    "water",
+                    "blue",
+                    "art"
+                ]
+            }
+        ]
+    },
+    {
+        "id": "post-20",
+        "slug": "artistic-vision-20",
+        "title": "Wizja Artystyczna #20",
+        "description": "Klasyka.",
+        "authorId": "auth-5",
+        "date": "2025-01-20",
+        "coverImage": "/img/gallery/photo10.jpg",
+        "images": [
+            {
+                "stockId": "img-10",
+                "url": "/img/gallery/photo10.jpg",
+                "title": "Contrast",
+                "tags": [
+                    "monochrome",
+                    "bw",
+                    "art"
+                ]
+            },
+            {
+                "stockId": "img-3",
+                "url": "/img/gallery/photo3.jpg",
+                "title": "Old Town",
+                "tags": [
+                    "urban",
+                    "city",
+                    "art"
+                ]
+            },
+            {
+                "stockId": "img-7",
+                "url": "/img/gallery/photo7.jpg",
+                "title": "Ember",
+                "tags": [
+                    "fire",
+                    "red",
+                    "art"
+                ]
+            }
+        ]
+    }
+]

@@ -11,7 +11,12 @@
     cursor: crosshair;
   }
 
-  h1, h2, h3, h4, h5, h6 {
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
     @apply font-display font-bold uppercase;
   }
 
@@ -19,9 +24,11 @@
   ::-webkit-scrollbar {
     width: 8px;
   }
+
   ::-webkit-scrollbar-track {
     @apply bg-void-black;
   }
+
   ::-webkit-scrollbar-thumb {
     @apply bg-neutral-800 hover:bg-neutral-600;
   }
@@ -31,6 +38,7 @@
   .text-glitch {
     position: relative;
   }
+
   .text-glitch::before,
   .text-glitch::after {
     content: attr(data-text);
@@ -41,11 +49,13 @@
     height: 100%;
     opacity: 0.8;
   }
+
   .text-glitch::before {
     color: #0ff;
     z-index: -1;
     animation: glitch 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94) both infinite;
   }
+
   .text-glitch::after {
     color: #f0f;
     z-index: -2;
@@ -56,6 +66,7 @@
     @apply border-[12px] border-white border-b-[24px] shadow-lg transition-transform duration-300;
     filter: contrast(1.1) sepia(0.1);
   }
+
   .photo-frame:hover {
     @apply scale-105 z-10 rotate-0 brightness-110;
   }

@@ -1,4 +1,5 @@
 import React from 'react';
+import Footer from './Footer';
 
 const Contact = () => {
     return (
@@ -20,15 +21,8 @@ const Contact = () => {
                     NADAJ WIADOMOŚĆ
                 </a>
 
-                <div className="mt-24 grid grid-cols-2 gap-8 font-mono text-xs uppercase border-t-2 border-void-black pt-8 text-left">
-                    <div>
-                        <span className="block font-bold">LOKALIZACJA</span>
-                        MDK5, BYDGOSZCZ
-                    </div>
-                    <div className="text-right">
-                        <span className="block font-bold">COPYRIGHT</span>
-                        © 2026 AF PROJECT
-                    </div>
+                <div className="mt-24">
+                    <Footer />
                 </div>
             </div>
         </section>

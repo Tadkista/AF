@@ -1,0 +1,82 @@
+[
+    {
+        "id": "img-1",
+        "url": "/img/gallery/photo1.jpg",
+        "tags": [
+            "abstract",
+            "light"
+        ]
+    },
+    {
+        "id": "img-2",
+        "url": "/img/gallery/photo2.jpg",
+        "tags": [
+            "nature",
+            "forest"
+        ]
+    },
+    {
+        "id": "img-3",
+        "url": "/img/gallery/photo3.jpg",
+        "tags": [
+            "urban",
+            "city"
+        ]
+    },
+    {
+        "id": "img-4",
+        "url": "/img/gallery/photo4.jpg",
+        "tags": [
+            "portrait",
+            "people"
+        ]
+    },
+    {
+        "id": "img-5",
+        "url": "/img/gallery/photo5.jpg",
+        "tags": [
+            "architecture",
+            "modern"
+        ]
+    },
+    {
+        "id": "img-6",
+        "url": "/img/gallery/photo6.jpg",
+        "tags": [
+            "water",
+            "blue"
+        ]
+    },
+    {
+        "id": "img-7",
+        "url": "/img/gallery/photo7.jpg",
+        "tags": [
+            "fire",
+            "red"
+        ]
+    },
+    {
+        "id": "img-8",
+        "url": "/img/gallery/photo8.jpg",
+        "tags": [
+            "sky",
+            "clouds"
+        ]
+    },
+    {
+        "id": "img-9",
+        "url": "/img/gallery/photo9.jpg",
+        "tags": [
+            "texture",
+            "pattern"
+        ]
+    },
+    {
+        "id": "img-10",
+        "url": "/img/gallery/photo10.jpg",
+        "tags": [
+            "monochrome",
+            "bw"
+        ]
+    }
+]

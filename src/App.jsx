@@ -4,7 +4,9 @@ import NoiseOverlay from './components/NoiseOverlay';
 import Navigation from './components/Navigation';
 import Home from './pages/Home';
 import GalleryPage from './pages/GalleryPage';
+import PostDetailPage from './pages/PostDetailPage';
 import NewsPage from './pages/NewsPage';
+import NewsDetailPage from './pages/NewsDetailPage';
 import ScrollToTop from './components/ScrollToTop';
 
 function App() {
@@ -13,12 +15,14 @@ function App() {
             <NoiseOverlay />
             <Navigation />
 
-            <main className="md:pl-24">
+            <main className="pt-20 md:pt-0 md:pl-24">
                 <ScrollToTop />
                 <Routes>
                     <Route path="/" element={<Home />} />
                     <Route path="/galeria" element={<GalleryPage />} />
+                    <Route path="/galeria/:slug" element={<PostDetailPage />} />
                     <Route path="/aktualnosci" element={<NewsPage />} />
+                    <Route path="/aktualnosci/:slug" element={<NewsDetailPage />} />
                 </Routes>
             </main>
         </div>

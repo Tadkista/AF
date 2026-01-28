@@ -1,8 +1,35 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { CornersOut, List, Aperture } from '@phosphor-icons/react';
 
 const Hero = () => {
     const [isFocused, setIsFocused] = useState(false);
+    // Initialize state from sessionStorage
+    const [hasRevealed, setHasRevealed] = useState(() => {
+        return sessionStorage.getItem('heroRevealed') === 'true';
+    });
+
+    const handleHover = () => {
+        setIsFocused(true);
+        if (!hasRevealed) {
+            setHasRevealed(true);
+            sessionStorage.setItem('heroRevealed', 'true');
+        }
+    };
+
+    // Auto-reveal on mobile/touch devices
+    useEffect(() => {
+        if (hasRevealed) return; // Skip if already revealed
+
+        const isTouchDevice = 'ontouchstart' in window || navigator.maxTouchPoints > 0;
+        if (isTouchDevice) {
+            const timer = setTimeout(() => {
+                setHasRevealed(true);
+                setIsFocused(true);
+                sessionStorage.setItem('heroRevealed', 'true');
+            }, 500); // Short delay to simulate "developing"
+            return () => clearTimeout(timer);
+        }
+    }, [hasRevealed]);
 
     return (
         <header className="relative w-screen h-screen flex flex-col items-center justify-center overflow-hidden">
@@ -23,8 +50,9 @@ const Hero = () => {
 
             {/* Main Content */}
             <div
-                className="relative z-10 max-w-[90rem] px-6 text-center md:-translate-x-12"
-                onMouseEnter={() => setIsFocused(true)}
+                className={`relative z-10 max-w-[90rem] px-6 text-center md:-translate-x-12 transition-all duration-[2000ms] ease-out ${hasRevealed ? 'blur-0 opacity-100 scale-100' : 'blur-[12px] opacity-40 scale-105 select-none'
+                    }`}
+                onMouseEnter={handleHover}
                 onMouseLeave={() => setIsFocused(false)}
             >
                 <h1 className="text-4xl md:text-7xl lg:text-[10rem] font-display font-black leading-[0.8] tracking-tighter text-transparent bg-clip-text bg-gradient-to-b from-white to-gray-500 hover:to-safety-orange transition-colors duration-500 cursor-default select-none mix-blend-exclusion pb-4 text-left">
