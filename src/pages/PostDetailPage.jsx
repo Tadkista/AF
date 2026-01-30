@@ -1,20 +1,43 @@
 import React, { useState, useEffect } from 'react';
 import { useParams, Link, useNavigate } from 'react-router-dom';
-import { galleryPosts } from '../data/galleryData';
 import { CaretLeft, CaretRight, X } from '@phosphor-icons/react';
 import Footer from '../components/Footer';
 
 const PostDetailPage = () => {
     const { slug } = useParams();
     const navigate = useNavigate();
-    const post = galleryPosts.find(p => p.slug === slug);
+    const [post, setPost] = useState(null);
+    const [loading, setLoading] = useState(true);
     const [selectedImageIndex, setSelectedImageIndex] = useState(null);
 
     useEffect(() => {
-        if (!post) {
+        const fetchPost = async () => {
+            try {
+                const response = await fetch(`http://localhost:5000/api/posts/${slug}`);
+                if (!response.ok) {
+                    if (response.status === 404) {
+                        setPost(null);
+                    }
+                    throw new Error('Failed to fetch post');
+                }
+                const data = await response.json();
+                setPost(data);
+            } catch (error) {
+                console.error('Error fetching post:', error);
+            } finally {
+                setLoading(false);
+            }
+        };
+        fetchPost();
+    }, [slug]);
+
+    useEffect(() => {
+        if (!loading && !post) {
             // Optionally redirect or handle not found
         }
-    }, [post]);
+    }, [post, loading]);
+
+    if (loading) return <div className="min-h-screen pt-32 text-center text-white">Ładowanie...</div>;
 
     if (!post) {
         return (
@@ -64,13 +87,24 @@ const PostDetailPage = () => {
                     <header className="mb-12 border-b border-white/10 pb-8">
                         <div className="flex items-center gap-3 mb-3">
                             <span className="px-3 py-1 text-xs font-bold tracking-wider text-blue-400 uppercase bg-blue-500/10 rounded-full">
-                                {post.author}
+                                {post.author_name || 'Nieznany'}
                             </span>
-                            <span className="text-gray-500 text-sm">{post.date}</span>
+                            <span className="text-gray-500 text-sm">{new Date(post.published_at).toLocaleDateString()}</span>
                         </div>
                         <h1 className="text-3xl md:text-5xl font-bold text-white mb-4 leading-tight">{post.title}</h1>
-                        <p className="text-gray-300 text-lg max-w-3xl leading-relaxed">{post.description}</p>
+                        <p className="text-gray-300 text-lg max-w-3xl leading-relaxed">{post.excerpt || post.description}</p>
                     </header>
+
+                    {/* Featured Image (Cover) */}
+                    {post.featured_image && (
+                        <div className="mb-12 rounded-xl overflow-hidden shadow-2xl aspect-video md:aspect-[21/9]">
+                            <img
+                                src={post.featured_image}
+                                alt={post.title}
+                                className="w-full h-full object-cover"
+                            />
+                        </div>
+                    )}
 
                     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
                         {post.images.map((img, index) => (

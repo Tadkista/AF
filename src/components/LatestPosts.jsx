@@ -1,17 +1,31 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 
-import newsData from '../data/news.json';
-
 const LatestPosts = () => {
-    // Sort by date descending (parse "DD.MM.YYYY") and take top 2
-    const latestPosts = [...newsData]
-        .sort((a, b) => {
-            const dateA = a.date.split('.').reverse().join('-');
-            const dateB = b.date.split('.').reverse().join('-');
-            return new Date(dateB) - new Date(dateA);
-        })
-        .slice(0, 2);
+    const [posts, setPosts] = useState([]);
+
+    useEffect(() => {
+        fetchPosts();
+    }, []);
+
+    const fetchPosts = async () => {
+        try {
+            const res = await fetch('http://localhost:5000/api/posts?category=aktualnosci');
+            const data = await res.json();
+            setPosts(data.slice(0, 2)); // Take top 2
+        } catch (error) {
+            console.error('Error fetching posts:', error);
+        }
+    };
+
+    const formatDate = (dateString) => {
+        const date = new Date(dateString);
+        return date.toLocaleDateString('pl-PL', {
+            day: '2-digit',
+            month: '2-digit',
+            year: 'numeric'
+        });
+    };
 
     return (
         <section className="py-24 px-6 md:px-12 bg-neutral-900/50 border-t border-white/10">
@@ -26,13 +40,13 @@ const LatestPosts = () => {
                 </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-                    {latestPosts.map(post => (
+                    {posts.map(post => (
                         <Link
                             key={post.id}
                             to={`/aktualnosci/${post.slug}`}
                             className="block border border-white/10 p-8 hover:bg-white/5 transition-colors group cursor-pointer"
                         >
-                            <span className="font-mono text-xs text-safety-orange mb-4 block">{post.date}</span>
+                            <span className="font-mono text-xs text-safety-orange mb-4 block">{formatDate(post.published_at)}</span>
                             <h3 className="text-2xl font-bold mb-4 group-hover:text-silver-halide transition-colors">{post.title}</h3>
                             <p className="font-mono text-sm opacity-60 line-clamp-3">{post.excerpt}</p>
                         </Link>

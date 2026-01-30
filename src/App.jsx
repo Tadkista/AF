@@ -1,5 +1,5 @@
 import React from 'react';
-import { Routes, Route } from 'react-router-dom';
+import { Routes, Route, Outlet } from 'react-router-dom';
 import NoiseOverlay from './components/NoiseOverlay';
 import Navigation from './components/Navigation';
 import Home from './pages/Home';
@@ -9,23 +9,47 @@ import NewsPage from './pages/NewsPage';
 import NewsDetailPage from './pages/NewsDetailPage';
 import ScrollToTop from './components/ScrollToTop';
 
+import { AuthProvider } from './context/AuthContext';
+import ProtectedLayout from './components/ProtectedLayout';
+import Login from './pages/Admin/Login';
+import Dashboard from './pages/Admin/Dashboard';
+import ManagePosts from './pages/Admin/ManagePosts';
+import ManageUsers from './pages/Admin/ManageUsers';
+
+const PublicLayout = () => (
+    <div className="relative min-h-screen bg-void-black text-silver-halide overflow-hidden selection:bg-safety-orange selection:text-black">
+        <NoiseOverlay />
+        <Navigation />
+        <main className="pt-20 md:pt-0 md:pl-24">
+            <ScrollToTop />
+            <Outlet />
+        </main>
+    </div>
+);
+
 function App() {
     return (
-        <div className="relative min-h-screen bg-void-black text-silver-halide overflow-hidden selection:bg-safety-orange selection:text-black">
-            <NoiseOverlay />
-            <Navigation />
+        <AuthProvider>
+            <Routes>
+                {/* Admin Routes */}
+                <Route path="/admin/login" element={<Login />} />
 
-            <main className="pt-20 md:pt-0 md:pl-24">
-                <ScrollToTop />
-                <Routes>
+                <Route path="/admin" element={<ProtectedLayout />}>
+                    <Route path="dashboard" element={<Dashboard />} />
+                    <Route path="posts" element={<ManagePosts />} />
+                    <Route path="users" element={<ManageUsers />} />
+                </Route>
+
+                {/* Public Routes */}
+                <Route element={<PublicLayout />}>
                     <Route path="/" element={<Home />} />
                     <Route path="/galeria" element={<GalleryPage />} />
                     <Route path="/galeria/:slug" element={<PostDetailPage />} />
                     <Route path="/aktualnosci" element={<NewsPage />} />
                     <Route path="/aktualnosci/:slug" element={<NewsDetailPage />} />
-                </Routes>
-            </main>
-        </div>
+                </Route>
+            </Routes>
+        </AuthProvider>
     );
 }
 
