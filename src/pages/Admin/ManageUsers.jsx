@@ -25,7 +25,7 @@ const ManageUsers = () => {
 
     const fetchUsers = async () => {
         const token = localStorage.getItem('token');
-        const res = await fetch('http://localhost:5000/api/users', {
+        const res = await fetch('/api/users', {
             headers: { 'Authorization': `Bearer ${token}` }
         });
         if (res.ok) {
@@ -64,8 +64,8 @@ const ManageUsers = () => {
         const token = localStorage.getItem('token');
 
         const url = editingUserId
-            ? `http://localhost:5000/api/users/${editingUserId}`
-            : 'http://localhost:5000/api/users';
+            ? `/api/users/${editingUserId}`
+            : '/api/users';
 
         const method = editingUserId ? 'PUT' : 'POST';
 
@@ -117,7 +117,7 @@ const ManageUsers = () => {
     const handleDelete = async (id) => {
         if (!window.confirm("Delete user?")) return;
         const token = localStorage.getItem('token');
-        const res = await fetch(`http://localhost:5000/api/users/${id}`, {
+        const res = await fetch(`/api/users/${id}`, {
             method: 'DELETE',
             headers: { 'Authorization': `Bearer ${token}` }
         });

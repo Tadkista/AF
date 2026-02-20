@@ -42,7 +42,7 @@ export const login = async (req, res) => {
                 username: user.username,
                 role: user.role,
                 fullName: user.full_name,
-                avatarUrl: user.avatar_url ? `${baseUrl}/icons/${user.avatar_url}` : null
+                avatarUrl: user.avatar_url ? (user.avatar_url.startsWith('http') ? user.avatar_url : `${baseUrl}/icons/${user.avatar_url}`) : null
             },
             permissions: permissions[0] || {}
         });
@@ -68,7 +68,7 @@ export const getMe = async (req, res) => {
         res.json({
             user: {
                 ...user,
-                avatarUrl: user.avatar_url ? `${baseUrl}/icons/${user.avatar_url}` : null
+                avatarUrl: user.avatar_url ? (user.avatar_url.startsWith('http') ? user.avatar_url : `${baseUrl}/icons/${user.avatar_url}`) : null
             },
             permissions: permissions[0] || {}
         });

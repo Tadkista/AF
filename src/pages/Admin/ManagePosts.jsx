@@ -6,6 +6,7 @@ const ManagePosts = () => {
     const [isEditing, setIsEditing] = useState(false);
     const [currentPost, setCurrentPost] = useState(null);
     const [activeCategory, setActiveCategory] = useState('all'); // Filter
+    const [lastCategory, setLastCategory] = useState('aktualnosci'); // Track last specific category
     const { user, permissions } = useAuth();
 
     // Form state
@@ -26,7 +27,7 @@ const ManagePosts = () => {
 
     const fetchPosts = async () => {
         try {
-            const res = await fetch('http://localhost:5000/api/posts');
+            const res = await fetch('/api/posts');
             const data = await res.json();
             console.log('Fetched posts:', data);
             setPosts(data);
@@ -63,7 +64,7 @@ const ManagePosts = () => {
 
         try {
             const token = localStorage.getItem('token');
-            const res = await fetch(`http://localhost:5000/api/posts/${id}`, {
+            const res = await fetch(`/api/posts/${id}`, {
                 method: 'DELETE',
                 headers: { 'Authorization': `Bearer ${token}` }
             });
@@ -82,8 +83,8 @@ const ManagePosts = () => {
         e.preventDefault();
         const token = localStorage.getItem('token');
         const url = isEditing
-            ? `http://localhost:5000/api/posts/${currentPost.id}`
-            : 'http://localhost:5000/api/posts';
+            ? `/api/posts/${currentPost.id}`
+            : '/api/posts';
         const method = isEditing ? 'PUT' : 'POST';
 
         const data = new FormData();
@@ -122,7 +123,8 @@ const ManagePosts = () => {
             if (res.ok) {
                 setIsEditing(false);
                 setCurrentPost(null);
-                setFormData({ title: '', excerpt: '', content: '', featuredImage: '', featuredImageFile: null, galleryImages: [], category: 'aktualnosci', publishedAt: '' });
+                const resetCat = activeCategory !== 'all' ? activeCategory : lastCategory;
+                setFormData({ title: '', excerpt: '', content: '', featuredImage: '', featuredImageFile: null, galleryImages: [], category: resetCat, publishedAt: '' });
                 // Reset file input manually
                 const fileInput = document.getElementById('fileInput');
                 if (fileInput) fileInput.value = '';
@@ -186,7 +188,7 @@ const ManagePosts = () => {
                     Wszystkie
                 </button>
                 <button
-                    onClick={() => setActiveCategory('aktualnosci')}
+                    onClick={() => { setActiveCategory('aktualnosci'); setLastCategory('aktualnosci'); if (!isEditing) setFormData(prev => ({ ...prev, category: 'aktualnosci' })); }}
                     className={`px-4 py-2 rounded ${activeCategory === 'aktualnosci'
                         ? 'bg-white text-black font-bold'
                         : 'bg-neutral-800 text-white hover:bg-neutral-700'
@@ -195,7 +197,7 @@ const ManagePosts = () => {
                     Aktualności
                 </button>
                 <button
-                    onClick={() => setActiveCategory('galeria')}
+                    onClick={() => { setActiveCategory('galeria'); setLastCategory('galeria'); if (!isEditing) setFormData(prev => ({ ...prev, category: 'galeria' })); }}
                     className={`px-4 py-2 rounded ${activeCategory === 'galeria'
                         ? 'bg-white text-black font-bold'
                         : 'bg-neutral-800 text-white hover:bg-neutral-700'
@@ -355,7 +357,7 @@ const ManagePosts = () => {
                                                         if (!window.confirm('Czy na pewno chcesz usunąć to zdjęcie?')) return;
                                                         try {
                                                             const token = localStorage.getItem('token');
-                                                            const res = await fetch(`http://localhost:5000/api/posts/${currentPost.id}/images/${img.id}`, {
+                                                            const res = await fetch(`/api/posts/${currentPost.id}/images/${img.id}`, {
                                                                 method: 'DELETE',
                                                                 headers: { 'Authorization': `Bearer ${token}` }
                                                             });
@@ -404,7 +406,8 @@ const ManagePosts = () => {
                                     onClick={() => {
                                         setIsEditing(false);
                                         setCurrentPost(null);
-                                        setFormData({ title: '', excerpt: '', content: '', featuredImage: '', featuredImageFile: null, galleryImages: [], category: 'aktualnosci', publishedAt: '' });
+                                        const cat = activeCategory !== 'all' ? activeCategory : lastCategory;
+                                        setFormData({ title: '', excerpt: '', content: '', featuredImage: '', featuredImageFile: null, galleryImages: [], category: cat, publishedAt: '' });
                                     }}
                                     className="bg-neutral-600 text-white px-4 py-2 rounded hover:bg-neutral-500"
                                 >

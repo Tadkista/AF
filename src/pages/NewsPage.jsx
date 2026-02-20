@@ -9,7 +9,7 @@ const NewsPage = () => {
     useEffect(() => {
         const fetchPosts = async () => {
             try {
-                const response = await fetch('http://localhost:5000/api/posts?category=aktualnosci');
+                const response = await fetch('/api/posts?category=aktualnosci');
                 if (!response.ok) throw new Error('Failed to fetch news');
                 const data = await response.json();
                 setPosts(data);
@@ -58,10 +58,9 @@ const NewsPage = () => {
                                 {/* Image Preview */}
                                 {(post.featured_image || (post.images && post.images.length > 0)) && (
                                     <div className="order-1 md:order-2 w-full md:w-72 flex-shrink-0">
-                                        <Link
-                                            to={`/aktualnosci/${post.slug}?openViewer=true`}
-                                            className="block relative aspect-[4/3] rounded-lg overflow-hidden bg-gray-900 shadow-xl group-hover:shadow-2xl transition-all duration-300 group-hover:-translate-y-1 ring-1 ring-white/10 group-hover:ring-white/30"
-                                            onClick={(e) => e.stopPropagation()}
+                                        <div
+                                            className="block relative aspect-[4/3] rounded-lg overflow-hidden bg-gray-900 shadow-xl group-hover:shadow-2xl transition-all duration-300 group-hover:-translate-y-1 ring-1 ring-white/10 group-hover:ring-white/30 cursor-pointer"
+                                            onClick={(e) => { e.preventDefault(); e.stopPropagation(); window.location.href = `/aktualnosci/${post.slug}?openViewer=true`; }}
                                         >
                                             <img
                                                 src={post.featured_image || post.images[0].url}
@@ -72,7 +71,7 @@ const NewsPage = () => {
                                             {/* Count Overlay if more than 1 image */}
                                             {post.images && post.images.length > 0 && (
                                                 <div className="absolute inset-0 bg-black/40 hover:bg-black/20 transition-colors flex items-center justify-center pointer-events-none">
-                                                    <div className="backdrop-blur-sm bg-black/60 px-4 py-2 rounded-full border border-white/20 flex items-center gap-2 hover:bg-safety-orange hover:border-safety-orange transition-all duration-300">
+                                                    <div className="backdrop-blur-sm bg-black/60 px-4 py-2 rounded-full border border-white/20 flex items-center gap-2">
                                                         <span className="text-xs font-bold text-white uppercase tracking-wider">
                                                             Zobacz zdjęcia
                                                         </span>
@@ -82,7 +81,7 @@ const NewsPage = () => {
                                                     </div>
                                                 </div>
                                             )}
-                                        </Link>
+                                        </div>
                                     </div>
                                 )}
                             </div>

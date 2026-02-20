@@ -13,7 +13,7 @@ const NewsDetailPage = () => {
     useEffect(() => {
         const fetchPost = async () => {
             try {
-                const response = await fetch(`http://localhost:5000/api/posts/${slug}`);
+                const response = await fetch(`/api/posts/${slug}`);
                 if (!response.ok) {
                     if (response.status === 404) setPost(null);
                     throw new Error('Failed to fetch post');

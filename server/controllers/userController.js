@@ -1,6 +1,7 @@
 import bcrypt from 'bcryptjs';
 import pool from '../config/db.js';
 import path from 'path';
+import { uploadFromBuffer } from '../utils/cloudinary.js';
 
 // Get all users (Head Admin only)
 export const getAllUsers = async (req, res) => {
@@ -18,7 +19,7 @@ export const getAllUsers = async (req, res) => {
             const { avatar_url, ...rest } = u; // Remove avatar_url from response
             return {
                 ...rest,
-                avatarUrl: avatar_url ? `${baseUrl}/icons/${avatar_url}` : null
+                avatarUrl: avatar_url && !avatar_url.startsWith('http') ? `${baseUrl}/icons/${avatar_url}` : avatar_url
             };
         });
         res.json(usersWithAvatar);
@@ -57,14 +58,15 @@ export const createUser = async (req, res) => {
         const passwordHash = await bcrypt.hash(password, 10);
 
         // Save filename if exists
-        let avatarFilename = null;
+        let avatarUrl = null;
         if (req.file) {
-            avatarFilename = req.file.filename;
+            const result = await uploadFromBuffer(req.file.buffer, 'mdk5lab/avatars');
+            avatarUrl = result.secure_url;
         }
 
         const [result] = await connection.query(
             'INSERT INTO users (username, password_hash, full_name, avatar_url, role) VALUES (?, ?, ?, ?, "ADMIN")',
-            [username, passwordHash, fullName, avatarFilename]
+            [username, passwordHash, fullName, avatarUrl]
         );
 
         const userId = result.insertId;
@@ -122,7 +124,8 @@ export const updateUser = async (req, res) => {
         }
 
         if (req.file) {
-            await connection.query('UPDATE users SET avatar_url = ? WHERE id = ?', [req.file.filename, userId]);
+            const result = await uploadFromBuffer(req.file.buffer, 'mdk5lab/avatars');
+            await connection.query('UPDATE users SET avatar_url = ? WHERE id = ?', [result.secure_url, userId]);
         }
 
         if (isActive !== undefined) {

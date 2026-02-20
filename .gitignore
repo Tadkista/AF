@@ -22,3 +22,10 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Klucze i hasła
+.env
+.env.local
+.env.*.local
+.env.development
+.env.production

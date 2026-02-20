@@ -1,4 +1,4 @@
-import { Navigate, Outlet } from 'react-router-dom';
+import { Navigate, Outlet, Link } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 
 const ProtectedLayout = ({ requiredRole }) => {
@@ -22,10 +22,10 @@ const ProtectedLayout = ({ requiredRole }) => {
             <aside className="w-64 bg-black border-r border-neutral-800 p-6 flex flex-col">
                 <h2 className="text-xl font-bold mb-8 text-neutral-200">Admin Panel</h2>
                 <nav className="flex-1 space-y-2">
-                    <a href="/admin/dashboard" className="block px-4 py-2 hover:bg-neutral-800 rounded">Dashboard</a>
-                    <a href="/admin/posts" className="block px-4 py-2 hover:bg-neutral-800 rounded">Posts</a>
+                    <Link to="/admin/dashboard" className="block px-4 py-2 hover:bg-neutral-800 rounded">Dashboard</Link>
+                    <Link to="/admin/posts" className="block px-4 py-2 hover:bg-neutral-800 rounded">Posts</Link>
                     {user.role === 'HEAD_ADMIN' && (
-                        <a href="/admin/users" className="block px-4 py-2 hover:bg-neutral-800 rounded">Users</a>
+                        <Link to="/admin/users" className="block px-4 py-2 hover:bg-neutral-800 rounded">Users</Link>
                     )}
                 </nav>
                 <div className="mt-auto">
@@ -54,3 +54,4 @@ const ProtectedLayout = ({ requiredRole }) => {
 };
 
 export default ProtectedLayout;
+

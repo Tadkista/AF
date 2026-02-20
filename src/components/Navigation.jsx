@@ -7,6 +7,7 @@ const navItems = [
     { label: 'WARSZTAT', path: '/#warsztat' },
     { label: 'GALERIA ARTYSTÓW', path: '/galeria' },
     { label: 'AKTUALNOŚCI', path: '/aktualnosci' },
+    { label: 'SZUKAJ', path: '/szukaj' },
     { label: 'SYGNAŁ', path: '/#sygnal' },
 ];
 

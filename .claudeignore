@@ -1,0 +1,6 @@
+backups/
+debug/
+ide/
+plugins/
+*.log
+node_modules/

@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useCallback, useRef } from 'react';
 import { useParams, Link, useNavigate } from 'react-router-dom';
 import { CaretLeft, CaretRight, X } from '@phosphor-icons/react';
 import Footer from '../components/Footer';
@@ -9,11 +9,16 @@ const PostDetailPage = () => {
     const [post, setPost] = useState(null);
     const [loading, setLoading] = useState(true);
     const [selectedImageIndex, setSelectedImageIndex] = useState(null);
+    const [zoom, setZoom] = useState(1);
+    const [pan, setPan] = useState({ x: 0, y: 0 });
+    const isDragging = useRef(false);
+    const dragStart = useRef({ x: 0, y: 0 });
+    const panStart = useRef({ x: 0, y: 0 });
 
     useEffect(() => {
         const fetchPost = async () => {
             try {
-                const response = await fetch(`http://localhost:5000/api/posts/${slug}`);
+                const response = await fetch(`/api/posts/${slug}`);
                 if (!response.ok) {
                     if (response.status === 404) {
                         setPost(null);
@@ -31,11 +36,57 @@ const PostDetailPage = () => {
         fetchPost();
     }, [slug]);
 
+    const openLightbox = useCallback((index) => { setSelectedImageIndex(index); setZoom(1); setPan({ x: 0, y: 0 }); }, []);
+    const closeLightbox = useCallback(() => { setSelectedImageIndex(null); setZoom(1); setPan({ x: 0, y: 0 }); }, []);
+
+    const nextImage = useCallback((e) => {
+        if (e) e.stopPropagation();
+        setSelectedImageIndex((prev) => {
+            if (!post || !post.images) return prev;
+            return (prev + 1) % post.images.length;
+        });
+    }, [post]);
+
+    const prevImage = useCallback((e) => {
+        if (e) e.stopPropagation();
+        setSelectedImageIndex((prev) => {
+            if (!post || !post.images) return prev;
+            return (prev - 1 + post.images.length) % post.images.length;
+        });
+    }, [post]);
+
+    // Keyboard navigation — must be before any early returns
     useEffect(() => {
-        if (!loading && !post) {
-            // Optionally redirect or handle not found
+        const handleKeyDown = (e) => {
+            if (selectedImageIndex === null) return;
+            if (e.key === 'Escape') closeLightbox();
+            if (e.key === 'ArrowRight') nextImage(e);
+            if (e.key === 'ArrowLeft') prevImage(e);
+        };
+        window.addEventListener('keydown', handleKeyDown);
+        return () => window.removeEventListener('keydown', handleKeyDown);
+    }, [selectedImageIndex, closeLightbox, nextImage, prevImage]);
+
+    // Lock body scroll + handle wheel zoom when lightbox is open
+    useEffect(() => {
+        if (selectedImageIndex !== null) {
+            document.body.style.overflow = 'hidden';
+            const handleWheel = (e) => {
+                e.preventDefault();
+                setZoom(prev => Math.min(5, Math.max(0.5, prev + (e.deltaY > 0 ? -0.15 : 0.15))));
+            };
+            window.addEventListener('wheel', handleWheel, { passive: false });
+            return () => {
+                document.body.style.overflow = '';
+                window.removeEventListener('wheel', handleWheel);
+            };
+        } else {
+            document.body.style.overflow = '';
         }
-    }, [post, loading]);
+        return () => { document.body.style.overflow = ''; };
+    }, [selectedImageIndex]);
+
+    const currentImage = (post && post.images && selectedImageIndex !== null) ? post.images[selectedImageIndex] : null;
 
     if (loading) return <div className="min-h-screen pt-32 text-center text-white">Ładowanie...</div>;
 
@@ -47,32 +98,6 @@ const PostDetailPage = () => {
             </div>
         );
     }
-
-    const openLightbox = (index) => setSelectedImageIndex(index);
-    const closeLightbox = () => setSelectedImageIndex(null);
-
-    const nextImage = (e) => {
-        e.stopPropagation();
-        setSelectedImageIndex((prev) => (prev + 1) % post.images.length);
-    };
-
-    const prevImage = (e) => {
-        e.stopPropagation();
-        setSelectedImageIndex((prev) => (prev - 1 + post.images.length) % post.images.length);
-    };
-
-    useEffect(() => {
-        const handleKeyDown = (e) => {
-            if (selectedImageIndex === null) return;
-            if (e.key === 'Escape') closeLightbox();
-            if (e.key === 'ArrowRight') nextImage(e);
-            if (e.key === 'ArrowLeft') prevImage(e);
-        };
-        window.addEventListener('keydown', handleKeyDown);
-        return () => window.removeEventListener('keydown', handleKeyDown);
-    }, [selectedImageIndex]);
-
-    const currentImage = selectedImageIndex !== null ? post.images[selectedImageIndex] : null;
 
     return (
         <>
@@ -166,11 +191,31 @@ const PostDetailPage = () => {
                         <div
                             className="relative w-auto h-auto max-w-full max-h-[85vh] pointer-events-auto"
                             onClick={(e) => e.stopPropagation()}
+                            onMouseDown={(e) => {
+                                if (zoom > 1 && e.button === 0) {
+                                    isDragging.current = true;
+                                    dragStart.current = { x: e.clientX, y: e.clientY };
+                                    panStart.current = { ...pan };
+                                    e.preventDefault();
+                                }
+                            }}
+                            onMouseMove={(e) => {
+                                if (isDragging.current) {
+                                    setPan({
+                                        x: panStart.current.x + (e.clientX - dragStart.current.x),
+                                        y: panStart.current.y + (e.clientY - dragStart.current.y)
+                                    });
+                                }
+                            }}
+                            onMouseUp={() => { isDragging.current = false; }}
+                            onMouseLeave={() => { isDragging.current = false; }}
                         >
                             <img
                                 src={currentImage.url}
                                 alt={currentImage.title}
-                                className="max-w-full max-h-[85vh] object-contain shadow-2xl rounded-sm select-none"
+                                style={{ transform: `scale(${zoom}) translate(${pan.x / zoom}px, ${pan.y / zoom}px)`, transition: isDragging.current ? 'none' : 'transform 0.15s ease-out' }}
+                                className={`max-w-full max-h-[85vh] object-contain shadow-2xl rounded-sm select-none ${zoom > 1 ? 'cursor-grab active:cursor-grabbing' : 'cursor-zoom-in'}`}
+                                draggable={false}
                             />
                         </div>
                     </div>
@@ -181,18 +226,20 @@ const PostDetailPage = () => {
                         onClick={(e) => e.stopPropagation()}
                     >
                         <div className="bg-black/70 backdrop-blur-md p-4 rounded-lg border border-white/10 shadow-lg text-left transition-opacity duration-300 hover:bg-black/80">
-                            <h3 className="text-white font-bold text-lg leading-tight mb-1">{currentImage.title}</h3>
-                            <p className="text-blue-300 text-sm mb-3">by {currentImage.author}</p>
-                            <div className="flex flex-wrap gap-2">
-                                {currentImage.tags.map((tag, idx) => (
-                                    <span
-                                        key={idx}
-                                        className="text-[10px] tracking-wide text-gray-300 bg-white/10 px-2 py-0.5 rounded uppercase cursor-pointer hover:bg-safety-orange hover:text-void-black transition-colors duration-200"
-                                    >
-                                        {tag}
-                                    </span>
-                                ))}
-                            </div>
+                            {currentImage.title && <h3 className="text-white font-bold text-lg leading-tight mb-1">{currentImage.title}</h3>}
+                            {currentImage.author && <p className="text-blue-300 text-sm mb-3">by {currentImage.author}</p>}
+                            {currentImage.tags && currentImage.tags.length > 0 && (
+                                <div className="flex flex-wrap gap-2">
+                                    {(typeof currentImage.tags === 'string' ? currentImage.tags.split(',') : currentImage.tags).map((tag, idx) => (
+                                        <span
+                                            key={idx}
+                                            className="text-[10px] tracking-wide text-gray-300 bg-white/10 px-2 py-0.5 rounded uppercase cursor-pointer hover:bg-safety-orange hover:text-void-black transition-colors duration-200"
+                                        >
+                                            {tag}
+                                        </span>
+                                    ))}
+                                </div>
+                            )}
                         </div>
                     </div>
                 </div>

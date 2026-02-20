@@ -16,7 +16,8 @@ const dbConfig = {
     multipleStatements: true, // Needed for schema initialization
     waitForConnections: true,
     connectionLimit: 10,
-    queueLimit: 0
+    queueLimit: 0,
+    ...(process.env.DB_SSL === 'true' && { ssl: { rejectUnauthorized: true } })
 };
 
 // Create a pool

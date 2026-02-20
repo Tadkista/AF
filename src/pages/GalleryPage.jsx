@@ -9,7 +9,7 @@ const GalleryPage = () => {
     useEffect(() => {
         const fetchPosts = async () => {
             try {
-                const response = await fetch('http://localhost:5000/api/posts?category=galeria');
+                const response = await fetch('/api/posts?category=galeria');
                 if (!response.ok) throw new Error('Failed to fetch posts');
                 const data = await response.json();
                 setPosts(data);

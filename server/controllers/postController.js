@@ -1,4 +1,5 @@
 import pool from '../config/db.js';
+import { uploadFromBuffer } from '../utils/cloudinary.js';
 
 // Get all posts (Public)
 // Get all posts (Public)
@@ -81,7 +82,8 @@ export const createPost = async (req, res) => {
     console.log('CreatePost Files:', req.files); // DEBUG LOG
 
     if (req.files && req.files['featuredImageFile']) {
-        featuredImage = `/img/gallery/${req.files['featuredImageFile'][0].filename}`;
+        const result = await uploadFromBuffer(req.files['featuredImageFile'][0].buffer, 'mdk5lab/posts');
+        featuredImage = result.secure_url;
         console.log('Processed featuredImage:', featuredImage);
     }
 
@@ -104,8 +106,9 @@ export const createPost = async (req, res) => {
         if (req.files && req.files['galleryImages']) {
             const galleryFiles = req.files['galleryImages'];
             console.log(`Processing ${galleryFiles.length} gallery images...`);
-            const photoPromises = galleryFiles.map(file => {
-                const url = `/img/gallery/${file.filename}`;
+            const photoPromises = galleryFiles.map(async (file) => {
+                const result = await uploadFromBuffer(file.buffer, 'mdk5lab/posts_gallery');
+                const url = result.secure_url;
                 console.log(`Inserting photo: ${url}`);
                 return pool.query('INSERT INTO photos (url, post_id) VALUES (?, ?)', [url, postId]);
             });
@@ -131,7 +134,8 @@ export const updatePost = async (req, res) => {
 
     // Handle file upload
     if (req.files && req.files['featuredImageFile']) {
-        featuredImage = `/img/gallery/${req.files['featuredImageFile'][0].filename}`;
+        const result = await uploadFromBuffer(req.files['featuredImageFile'][0].buffer, 'mdk5lab/posts');
+        featuredImage = result.secure_url;
     }
 
     // Validate category if provided
@@ -189,11 +193,11 @@ export const updatePost = async (req, res) => {
         }
 
         // Handle gallery images appending
-        // Note: This logic APPENDS info. Deleting old photos requires a separate API call or logic (not requested yet but good to know)
         if (req.files && req.files['galleryImages']) {
             const galleryFiles = req.files['galleryImages'];
-            const photoPromises = galleryFiles.map(file => {
-                const url = `/img/gallery/${file.filename}`;
+            const photoPromises = galleryFiles.map(async (file) => {
+                const result = await uploadFromBuffer(file.buffer, 'mdk5lab/posts_gallery');
+                const url = result.secure_url;
                 return pool.query('INSERT INTO photos (url, post_id) VALUES (?, ?)', [url, postId]);
             });
             await Promise.all(photoPromises);

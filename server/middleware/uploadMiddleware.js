@@ -12,57 +12,8 @@ if (!fs.existsSync(iconsDir)) {
     fs.mkdirSync(iconsDir, { recursive: true });
 }
 
-// Helper to get next ordinal number
-const getNextIconName = (ext) => {
-    const files = fs.readdirSync(iconsDir);
-    let max = 0;
-    files.forEach(file => {
-        const match = file.match(/^icon[_\s](\d+)\./);
-        if (match) {
-            const num = parseInt(match[1]);
-            if (num > max) max = num;
-        }
-    });
-    return `icon_${max + 1}${ext}`;
-};
-
 // Configure storage
-const storage = multer.diskStorage({
-    destination: (req, file, cb) => {
-        // Allow dynamic path, fallback to iconsDir
-        const dest = req.uploadPath ? req.uploadPath : iconsDir;
-        if (!fs.existsSync(dest)) {
-            fs.mkdirSync(dest, { recursive: true });
-        }
-        cb(null, dest);
-    },
-    filename: (req, file, cb) => {
-        const ext = path.extname(file.originalname);
-        // If not expecting icon, uses timestamp + original name for simplicity and uniqueness
-        if (req.uploadPath) {
-            let ext = path.extname(file.originalname).toLowerCase();
-            if (!ext || ext === '.') {
-                // Map mimetype to extension
-                switch (file.mimetype) {
-                    case 'image/jpeg': ext = '.jpg'; break;
-                    case 'image/png': ext = '.png'; break;
-                    case 'image/gif': ext = '.gif'; break;
-                    case 'image/webp': ext = '.webp'; break;
-                    case 'image/svg+xml': ext = '.svg'; break;
-                    default: ext = ''; // keep empty or default?
-                }
-            }
-
-            const nameWithoutExt = path.basename(file.originalname, ext);
-            const safeName = nameWithoutExt.replace(/[^a-z0-9]/gi, '_').toLowerCase();
-            const randomSuffix = Math.round(Math.random() * 1E9);
-            cb(null, `img_${Date.now()}_${randomSuffix}_${safeName}${ext}`);
-        } else {
-            const filename = getNextIconName(ext);
-            cb(null, filename);
-        }
-    }
-});
+const storage = multer.memoryStorage();
 
 // File filter (Images only)
 const fileFilter = (req, file, cb) => {
